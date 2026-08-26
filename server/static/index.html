@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Visitors counter</title>
+</head>
+<body>
+    <h1>Visitors counter</h1>
+    <form id="ledsConfigForm" style="width: 600px; display: flex; flex-direction: column; margin: auto">
+        <label>
+            LED index:
+            <select name="ledIndex">
+                <option value="0">0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+            </select>
+        </label>
+        <label>
+            LED enabled:
+            <select name="enabled">
+                <option value="true">True</option>
+                <option value="false">False</option>
+            </select>
+        </label>
+
+        <label>
+            LED toggle delay:
+            <input type="number" name="toggleDelay" value="0">
+        </label>
+        <button type="submit">Submit</button>
+    </form>
+</body>
+<script>
+    const form = document.getElementById('ledsConfigForm');
+
+    form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+
+        const data = {
+            ledIndex: +form.ledIndex.value,
+            enabled: form.enabled.value === 'true',
+            toggleDelay: +form.toggleDelay.value,
+        }
+
+        console.log(data)
+
+        await fetch('/api/v1/mcu/config/led', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(data)
+        });
+    });
+</script>
+</html>
